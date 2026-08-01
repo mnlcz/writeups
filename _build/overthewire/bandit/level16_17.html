@@ -1,0 +1,220 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level 16 to 17 &mdash; Writeups  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e9c544c0" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="&lt;no title&gt;" href="level17_18.html" />
+    <link rel="prev" title="Level 15 to 16" href="level15_16.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Writeups
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">OverTheWire</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html#wargames">Wargames</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Bandit</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="index.html#instructions">Instructions</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="index.html#levels">Levels</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Writeups</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">OverTheWire</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Bandit</a></li>
+      <li class="breadcrumb-item active">Level 16 to 17</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/overthewire/bandit/level16_17.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="level-16-to-17">
+<h1>Level 16 to 17<a class="headerlink" href="#level-16-to-17" title="Link to this heading"></a></h1>
+<section id="goal">
+<h2>Goal<a class="headerlink" href="#goal" title="Link to this heading"></a></h2>
+<p>Introduction to port scanning. The password for the
+current level needs to be submitted to a port that
+falls into the range 31000 to 32000.</p>
+</section>
+<section id="solution">
+<h2>Solution<a class="headerlink" href="#solution" title="Link to this heading"></a></h2>
+<p>Steps required:</p>
+<ol class="arabic simple">
+<li><p>Scan ports.</p></li>
+<li><p>Find open ports.</p></li>
+<li><p>Find port that speak SSL/TLS.</p></li>
+<li><p>Submit the current password to that port.</p></li>
+</ol>
+<section id="port-scanning">
+<h3>Port scanning<a class="headerlink" href="#port-scanning" title="Link to this heading"></a></h3>
+<p>The <strong class="program">nmap</strong> command is the tool for the job,
+the flags are self-descriptive:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nmap<span class="w"> </span>-p<span class="w"> </span><span class="m">31000</span>-32000<span class="w"> </span>--script<span class="w"> </span>ssl-enum-ciphers<span class="w"> </span>localhost
+</pre></div>
+</div>
+<p>That outputs a lenghty report, in order to extract only
+the port results:</p>
+<p>Which might result in more than one port, the problem
+says that only one is relevant for this level. I came
+up with a lengthy ‘oneliner’ to solve this in one go:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nmap<span class="w"> </span>-p<span class="w"> </span><span class="m">31000</span>-32000<span class="w"> </span>--script<span class="w"> </span>ssl-enum-ciphers<span class="w"> </span>localhost<span class="w"> </span><span class="se">\</span>
+<span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-B<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s1">&#39;ssl-enum-ciphers&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;^[0-9]&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d<span class="w"> </span><span class="s1">&#39;/&#39;</span><span class="w"> </span>-f<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="p">|</span><span class="w"> </span>paste<span class="w"> </span>-sd<span class="w"> </span>,<span class="w"> </span>-<span class="w"> </span><span class="se">\</span>
+<span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>-I<span class="w"> </span><span class="o">{}</span><span class="w"> </span>nmap<span class="w"> </span>-p<span class="w"> </span><span class="o">{}</span><span class="w"> </span>-sV<span class="w"> </span>--version-light<span class="w"> </span>localhost<span class="w"> </span><span class="se">\</span>
+<span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;ssl&#39;</span>
+</pre></div>
+</div>
+<p>Which outputs the services of the ssl ports, the
+relevant one is the <code class="docutils literal notranslate"><span class="pre">ssl/unknown</span></code>. In my case,
+port 31790.</p>
+<section id="command-rundown">
+<h4>Command rundown<a class="headerlink" href="#command-rundown" title="Link to this heading"></a></h4>
+<p>My idea was to avoid making a service scan from the
+start (as it takes time). Using the <code class="code docutils literal notranslate"><span class="pre">--script</span> <span class="pre">ssl-enum-ciphers</span></code>
+option sped up the process, but it made me unable to
+differentiate between the resulting ssl ports.</p>
+<p>I manipulated the output from <code class="code docutils literal notranslate"><span class="pre">ssl-enum-ciphers</span></code>
+to end up just with the port numbers separated by new
+lines:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>...
+<span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-B<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s1">&#39;ssl-enum-ciphers&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;^[0-9]&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d<span class="w"> </span><span class="s1">&#39;/&#39;</span><span class="w"> </span>-f<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+...
+</pre></div>
+</div>
+<p>Which ends up with an output like this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>SSLPORT1
+SSLPORT2
+SSLPORTn
+</pre></div>
+</div>
+<p>Then, I format that output in order to feed it
+to a new nmap run, this time with a light service
+scan to speed things up even more (as now it will
+be working with a reduced number of ports
+rather than the full range).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>...
+paste<span class="w"> </span>-sd<span class="w"> </span>,<span class="w"> </span>-<span class="w"> </span><span class="se">\</span>
+...
+</pre></div>
+</div>
+<p>Makes the ports look like:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>SSLPORT1,SSLPORT2,SSLPORTn
+</pre></div>
+</div>
+<p>Which can be fed to the <code class="code docutils literal notranslate"><span class="pre">-p</span></code> flag of
+nmap using <strong class="program">xargs</strong>, in order to run
+the previously mentioned light service scan.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>...
+<span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>-I<span class="w"> </span><span class="o">{}</span><span class="w"> </span>nmap<span class="w"> </span>-p<span class="w"> </span><span class="o">{}</span><span class="w"> </span>-sV<span class="w"> </span>--version-light<span class="w"> </span>localhost<span class="w"> </span><span class="se">\</span>
+<span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;ssl&#39;</span>
+</pre></div>
+</div>
+<p>Concluding with something like this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="m">31518</span>/tcp<span class="w"> </span>open<span class="w">  </span>ssl/echo
+<span class="m">31790</span>/tcp<span class="w"> </span>open<span class="w">  </span>ssl/unknown<span class="w"> </span><span class="c1"># &lt;-- right one</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="password-submission">
+<h3>Password submission<a class="headerlink" href="#password-submission" title="Link to this heading"></a></h3>
+<p>Knowing that the relevant port is 31790:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/etc/bandit_pass/<span class="k">$(</span>whoami<span class="k">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>ncat<span class="w"> </span>--ssl<span class="w"> </span>localhost<span class="w"> </span><span class="m">31790</span>
+</pre></div>
+</div>
+<p>Will result in the credentials for the next level.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="level15_16.html" class="btn btn-neutral float-left" title="Level 15 to 16" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="level17_18.html" class="btn btn-neutral float-right" title="&lt;no title&gt;" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, MnLCz.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

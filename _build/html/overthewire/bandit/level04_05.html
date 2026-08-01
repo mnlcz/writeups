@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Level 4 to 5 &#8212; Writeups  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=27fed22d" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="&lt;no title&gt;" href="level05_06.html" />
+    <link rel="prev" title="Level 3 to 4" href="level03_04.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="level-4-to-5">
+<h1>Level 4 to 5<a class="headerlink" href="#level-4-to-5" title="Link to this heading">¶</a></h1>
+<section id="goal">
+<h2>Goal<a class="headerlink" href="#goal" title="Link to this heading">¶</a></h2>
+<p>Introduction to files with unreadable content and how to
+fix the terminal.</p>
+</section>
+<section id="solution">
+<h2>Solution<a class="headerlink" href="#solution" title="Link to this heading">¶</a></h2>
+<p>This time the <code class="file docutils literal notranslate"><span class="pre">inhere</span></code> directory contains various files
+with unreadable content, the password is in the only readable file.</p>
+<p>Inspect each file with <strong class="program">cat</strong> until the password appears,
+fixing the terminal with <strong class="program">reset</strong> or <kbd class="kbd docutils literal notranslate">Control</kbd>-<kbd class="kbd docutils literal notranslate">l</kbd> when needed.</p>
+<p>An alternative way of solving this level without ‘breaking’ the
+terminal is by using the <strong class="program">file</strong> command first in order to
+avoid the incorrect files:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>inhere
+file<span class="w"> </span>./*
+</pre></div>
+</div>
+<p>Which might output something like:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./-file00:<span class="w"> </span>data
+./-file01:<span class="w"> </span>data
+./-file02:<span class="w"> </span>OpenPGP<span class="w"> </span>Secret<span class="w"> </span>Key
+./-file03:<span class="w"> </span>data
+./-file04:<span class="w"> </span>data
+./-file05:<span class="w"> </span>data
+./-file06:<span class="w"> </span>Non-ISO<span class="w"> </span>extended-ASCII<span class="w"> </span>text,<span class="w"> </span>with<span class="w"> </span>NEL<span class="w"> </span>line<span class="w"> </span>terminators
+./-file07:<span class="w"> </span>ASCII<span class="w"> </span>text
+./-file08:<span class="w"> </span>data
+./-file09:<span class="w"> </span>data
+</pre></div>
+</div>
+<p>The relevant one is the <code class="code docutils literal notranslate"><span class="pre">ASCII</span> <span class="pre">text</span></code> one.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Writeups</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">OverTheWire</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">OverTheWire</a><ul>
+  <li><a href="index.html">Bandit</a><ul>
+      <li>Previous: <a href="level03_04.html" title="previous chapter">Level 3 to 4</a></li>
+      <li>Next: <a href="level05_06.html" title="next chapter">&lt;no title&gt;</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, MnLCz.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../../_sources/overthewire/bandit/level04_05.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

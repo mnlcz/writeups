@@ -11,3 +11,10 @@ on how to get to the next level.
 
 Solution
 --------
+
+Connect via SSH to the host on the port specified:
+
+.. code-block:: bash
+
+	ssh bandit0@bandit.labs.overthewire.org -p 2220
+	# Prompt password

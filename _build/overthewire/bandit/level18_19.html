@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>&lt;no title&gt; &mdash; Writeups  documentation</title>
+  <title>Level 18 to 19 &mdash; Writeups  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e9c544c0" />
@@ -21,7 +21,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="&lt;no title&gt;" href="level19_20.html" />
-    <link rel="prev" title="&lt;no title&gt;" href="level17_18.html" /> 
+    <link rel="prev" title="Level 17 to 18" href="level17_18.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -43,8 +43,18 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
-<li class="toctree-l1"><a class="reference internal" href="../index.html">OverTheWire</a></li>
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">OverTheWire</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html#wargames">Wargames</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Bandit</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="index.html#instructions">Instructions</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="index.html#levels">Levels</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -63,7 +73,7 @@
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">OverTheWire</a></li>
           <li class="breadcrumb-item"><a href="index.html">Bandit</a></li>
-      <li class="breadcrumb-item active">&lt;no title&gt;</li>
+      <li class="breadcrumb-item active">Level 18 to 19</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../_sources/overthewire/bandit/level18_19.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -73,12 +83,29 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  
+  <section id="level-18-to-19">
+<h1>Level 18 to 19<a class="headerlink" href="#level-18-to-19" title="Link to this heading"></a></h1>
+<section id="goal">
+<h2>Goal<a class="headerlink" href="#goal" title="Link to this heading"></a></h2>
+<p>Make SSH ignore <code class="file docutils literal notranslate"><span class="pre">.bashrc</span></code>.</p>
+</section>
+<section id="solution">
+<h2>Solution<a class="headerlink" href="#solution" title="Link to this heading"></a></h2>
+<p>The idea is to avoid the <code class="file docutils literal notranslate"><span class="pre">.bashrc</span></code> by  changing the shell
+to <strong class="program">sh</strong> like this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">2220</span><span class="w"> </span>bandit18@bandit.labs.overthewire.org<span class="w"> </span>-t<span class="w"> </span><span class="s1">&#39;/bin/sh&#39;</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">-t</span></code> flag forces ‘pseudo-terminal allocation’.
+Without it, <strong class="program">/bin/sh</strong> won’t start.</p>
+</section>
+</section>
+
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="level17_18.html" class="btn btn-neutral float-left" title="&lt;no title&gt;" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="level17_18.html" class="btn btn-neutral float-left" title="Level 17 to 18" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="level19_20.html" class="btn btn-neutral float-right" title="&lt;no title&gt;" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

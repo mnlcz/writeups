@@ -1,0 +1,16 @@
+#!/usr/bin/env rc
+
+cred_dir=$HOME/Projects/writeups/keys/otw
+cred_og=$cred_dir^'/bandit.txt'
+cred_bak=$cred_og^'.bak'
+
+echo 'In clipboard:' `{wl-paste}
+ok=`{readcons 'Ok? (y/n)'}
+if(~ $ok 'y'){
+    echo 'Backing up cred file.'
+    cp $cred_og $cred_bak
+    echo 'Updating cred file.'
+    wl-paste >> $cred_og
+} else{
+      echo 'Nothing to do.'
+  }
